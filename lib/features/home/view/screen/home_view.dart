@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sabinance/features/home/data/coin_model.dart';
 import 'package:sabinance/features/home/data/demo_coin_data.dart';
 import 'package:sabinance/features/home/view/widgets/balance_card.dart';
@@ -46,16 +47,35 @@ class HomeView extends StatelessWidget {
 
             const SizedBox(height: 10),
 
-            Text(
-              "Top holdings",
-              style: TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 24,
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  "Top holdings",
+                  style: TextStyle(
+                    color: AppColors.textPrimary,
+                    fontSize: 24,
+                  ),
+                ),
+                
+                TextButton(
+                  onPressed: () {
+                    context.pushNamed('market');
+                  },
+                  child: Text(
+                    "See all",
+                    style: TextStyle(
+                      color: AppColors.yollow,
+                      fontSize: 16,
+                    ),
+                  ),
+                ),
+              ],
             ),
 
             const SizedBox(height: 10),
 
+            //show coin card list limited
             ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),

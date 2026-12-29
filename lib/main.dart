@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sabinance/features/home/view/screen/home_view.dart';
+import 'package:sabinance/routes/route.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,12 +10,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const HomeView(),
+      routerConfig: router,
     );
   }
 }
