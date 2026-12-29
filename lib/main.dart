@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:sabinance/routes/route.dart';
+import 'package:sabinance/service/websocket_service.dart';
 
-void main() {
+void main() async{
+  final websocketService = WebsocketService();
+  await websocketService.connect();
+  websocketService.listen();
   runApp(const MyApp());
 }
 
