@@ -6,7 +6,7 @@ import 'package:sabinance/service/websocket_service.dart';
 void main() async{
   final websocketService = WebsocketService();
   await websocketService.connect();
-  // websocketService.listen();
+  websocketService.listen();
   runApp(ProviderScope(child: const MyApp()));
 }
 

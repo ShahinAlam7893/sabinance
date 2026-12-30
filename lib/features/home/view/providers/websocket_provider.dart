@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sabinance/core/helper/cache_helper.dart';
 import 'package:sabinance/features/home/data/stream_response_model.dart';
 import 'package:sabinance/features/home/repository/websocket_repository.dart';
 import 'package:sabinance/service/websocket_service.dart';
@@ -23,26 +24,45 @@ final websocketRepositoryProvider = Provider<WebsocketRepository>((ref){
 
 });
 
+final tickerCacheProvider = Provider<TickerCacheService>((ref) {
+  return TickerCacheService();
+});
+
 
 class WebsocketNotifier extends Notifier<Map<String, StreamResponseModel>> {
   StreamSubscription? subscription;
+  Timer? saveTime;
 
   @override
   Map<String,StreamResponseModel> build() {
     final service = ref.watch(websocketServiceProvider);
     final repository = ref.watch(websocketRepositoryProvider);
+    final cache = ref.watch(tickerCacheProvider);
+
+    _loadInitialCache(cache);
 
     _startListing(repository, service);
+
+    saveTime = Timer.periodic(const Duration(seconds: 5), (_) {
+      cache.saveTickers(state);
+    });
 
     ref.onDispose((){
       print("subscription cancel calling");
       subscription?.cancel();
+      cache.saveTickers(state);
       print("subscription cancel called");
     });
 
     return {};
+  }
 
-
+    Future<void> _loadInitialCache(TickerCacheService cache) async {
+    final cachedData = await cache.loadTickers();
+    // Only apply cache if live WebSocket data hasn't arrived yet
+    if (state.isEmpty && cachedData.isNotEmpty) {
+      state = cachedData;
+    }
   }
 
 //listing websocket and take data

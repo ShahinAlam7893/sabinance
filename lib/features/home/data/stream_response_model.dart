@@ -19,4 +19,13 @@ class StreamResponseModel {
       changePercent: double.parse(json['P'] as String),
     );
   }
+    Map<String, dynamic> toJson() {
+    return {
+      's': symbol,
+      'c': price.toString(),
+      'p': change.toString(),
+      'P': changePercent.toString(),
+    };
+  }
 }
+

@@ -27,7 +27,7 @@ class CoinCard extends ConsumerWidget {
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             CircleAvatar(
               radius: 22,
@@ -35,7 +35,7 @@ class CoinCard extends ConsumerWidget {
               child: Icon(Icons.wallet),
             ),
         
-            const SizedBox(width: 16),
+            // const SizedBox(width: 16),
         
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,7 +50,7 @@ class CoinCard extends ConsumerWidget {
                 ),
               ],
             ),
-            // const SizedBox(width: 12),
+            const SizedBox(width: 12),
         
             // SizedBox(
             //   width: 70,
@@ -78,7 +78,7 @@ class CoinCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '\$${livePrice.toStringAsFixed(4)}',
+                  '\$${livePrice.toStringAsFixed(2)}',
                   style: TextStyle(color: AppColors.textPrimary, fontSize: 16),
                 ),
                 Text(

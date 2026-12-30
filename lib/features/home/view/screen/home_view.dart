@@ -43,6 +43,17 @@ class HomeView extends ConsumerWidget {
 
             const SizedBox(height: 10),
 
+            TextButton(
+                  onPressed: () {
+                    context.pushNamed('test');
+                  },
+                  child: Text(
+                    "test page",
+                    style: TextStyle(color: AppColors.yollow, fontSize: 16),
+                  ),
+                ),
+
+
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
