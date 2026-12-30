@@ -1,46 +1,34 @@
-import 'dart:async';
+
 import 'dart:convert';
 
+import 'package:sabinance/features/home/data/stream_response_model.dart';
 import 'package:sabinance/service/websocket_service.dart';
 
 class WebsocketRepository {
   final WebsocketService websocketService;
-  WebsocketRepository({required this.websocketService});
 
-StreamSubscription? subscription;
+  WebsocketRepository({
+    required this.websocketService,
+  });
 
-void listenData(){
-  subscription = websocketService.stream.listen(
-    (message){
-      final decodedData = jsonDecode(message);
-      //full data response
-      final data = decodedData['data'];
-      //coin type, bitcoin nki onno kicu kono coin
-      final symbol = data['s'];
-      //coin er last price
-      final price = data['c'];
-      //price er change price
-      final change = data['p'];
-      // koto percent price change holo
-      final changePercentage =data['P'];
+  Future<void> connect() async {
+    await websocketService.connect();
+  }
 
-      print('Symbol: $symbol');
-        print('Price: $price');
-        print('Change: $change');
-        print('Change Percentage: $changePercentage');
-    },
-    onDone: () {
-      print("listing on done");
-    },
-    onError: (error) {
-      print("lisnting error on $error");
-      
-    },
-  );
+//streaming and get data from websocket
+Stream<StreamResponseModel> get websocketStreamData {
+  return websocketService.stream.map((message) {
+    final decodedData = jsonDecode(message);
+
+    final data = decodedData['data'] as Map<String, dynamic>;
+
+    return StreamResponseModel.fromJson(data);
+  });
 }
 
-void dispose(){
-  subscription?.cancel();
-}
-  
+
+  // Dispose WebSocket connection
+  void dispose() {
+    websocketService.dispose();
+  }
 }

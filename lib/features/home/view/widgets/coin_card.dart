@@ -1,13 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sabinance/features/home/data/coin_model.dart';
+import 'package:sabinance/features/home/data/stream_response_model.dart';
+import 'package:sabinance/features/home/view/providers/websocket_provider.dart';
 import 'package:sabinance/utils/app_colors.dart';
 
-class CoinCard extends StatelessWidget {
-  final CoinModel coin;
+class CoinCard extends ConsumerWidget {
+  final StreamResponseModel  coin;
   const CoinCard({super.key, required this.coin});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+
+    final ticker = ref.watch(
+      tickerBySymbolProvider(coin.symbol),
+    );
+
+    final livePrice = ticker?.price ?? coin.price;
+    final liveChange = ticker?.changePercent ?? coin.changePercent;
+
 
 
     
@@ -30,36 +41,36 @@ class CoinCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  coin.name,
+                  coin.symbol.replaceAll('USDT', ''),
                   style: TextStyle(color: AppColors.textPrimary, fontSize: 16),
                 ),
                 Text(
-                  coin.balance.toStringAsFixed(2),
+                  '${liveChange >= 0 ? '+' : ''}${liveChange.toStringAsFixed(2)}%',
                   style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
                 ),
               ],
             ),
-            const SizedBox(width: 12),
+            // const SizedBox(width: 12),
         
-            SizedBox(
-              width: 70,
-              height: 35,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: coin.chartValues.map((height) {
-                  return Expanded(
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 2),
-                      height: height.toDouble(),
-                      decoration: BoxDecoration(
-                        color: AppColors.textColorGreen,
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ),
+            // SizedBox(
+            //   width: 70,
+            //   height: 35,
+            //   child: Row(
+            //     crossAxisAlignment: CrossAxisAlignment.end,
+            //     children: coin.chartValues.map((height) {
+            //       return Expanded(
+            //         child: Container(
+            //           margin: const EdgeInsets.symmetric(horizontal: 2),
+            //           height: height.toDouble(),
+            //           decoration: BoxDecoration(
+            //             color: AppColors.textColorGreen,
+            //             borderRadius: BorderRadius.circular(5),
+            //           ),
+            //         ),
+            //       );
+            //     }).toList(),
+            //   ),
+            // ),
         
             const SizedBox(width: 16),
         
@@ -67,11 +78,11 @@ class CoinCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "${coin.price}",
+                  '\$${livePrice.toStringAsFixed(4)}',
                   style: TextStyle(color: AppColors.textPrimary, fontSize: 16),
                 ),
                 Text(
-                  "${coin.changePercentage}",
+                  "${coin.changePercent}",
                   style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
                 ),
               ],

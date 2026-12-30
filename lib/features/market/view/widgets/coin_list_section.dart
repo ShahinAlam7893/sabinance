@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:sabinance/features/home/data/coin_model.dart';
+import 'package:sabinance/features/home/data/stream_response_model.dart';
 import 'package:sabinance/features/home/view/widgets/coin_card.dart';
 import 'package:sabinance/features/market/view/widgets/coin_filter_part.dart';
 
 class CoinListSection extends StatelessWidget {
-  final List<CoinModel> coin;
+  final List<StreamResponseModel> coin;
   const CoinListSection({super.key, required this.coin});
 
   @override

@@ -16,19 +16,19 @@ class WebsocketService {
         print("websocket is ready");
       }
 
-      void listen(){
-        channel.stream.listen(
-          (message){
-          print("websocket stream lisining: $message");
-        },
-        onDone: () {
-          print("websocket on done");
-        },onError: (error) {
-          print("on websocket error: $error");
+      // void listen(){
+      //   channel.stream.listen(
+      //     (message){
+      //     print("websocket stream lisining: $message");
+      //   },
+      //   onDone: () {
+      //     print("websocket on done");
+      //   },onError: (error) {
+      //     print("on websocket error: $error");
           
-        },
-        );
-      }
+      //   },
+      //   );
+      // }
 
       void dispose(){
         channel.sink.close();

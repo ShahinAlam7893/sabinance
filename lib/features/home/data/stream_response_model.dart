@@ -1,17 +1,22 @@
-class Ticker {
+class StreamResponseModel {
   final String symbol;
   final double price;
+  final double change;
   final double changePercent;
 
-  const Ticker({
+  const StreamResponseModel({
     required this.symbol,
     required this.price,
+    required this.change,
     required this.changePercent,
   });
 
-  factory Ticker.fromJson(Map<String, dynamic> json) => Ticker(
-        symbol: json['s'] as String,
-        price: double.parse(json['c'] as String),
-        changePercent: double.parse(json['P'] as String),
-      );
+  factory StreamResponseModel.fromJson(Map<String, dynamic> json) {
+    return StreamResponseModel(
+      symbol: json['s'] as String,
+      price: double.parse(json['c'] as String),
+      change: double.parse(json['p'] as String),
+      changePercent: double.parse(json['P'] as String),
+    );
+  }
 }

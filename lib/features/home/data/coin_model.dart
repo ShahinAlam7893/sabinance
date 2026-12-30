@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class CoinModel {
@@ -20,3 +19,4 @@ class CoinModel {
     required this.icon,
   });
 }
+

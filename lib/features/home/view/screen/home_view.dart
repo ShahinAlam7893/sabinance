@@ -1,17 +1,19 @@
-
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sabinance/features/home/data/coin_model.dart';
 import 'package:sabinance/features/home/data/demo_coin_data.dart';
+import 'package:sabinance/features/home/view/providers/websocket_provider.dart';
 import 'package:sabinance/features/home/view/widgets/balance_card.dart';
 import 'package:sabinance/features/home/view/widgets/coin_card.dart';
 import 'package:sabinance/utils/app_colors.dart';
 
-class HomeView extends StatelessWidget {
+class HomeView extends ConsumerWidget {
   const HomeView({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final coins = ref.watch(coinProvider);
     return Scaffold(
       backgroundColor: AppColors.background,
 
@@ -22,17 +24,11 @@ class HomeView extends StatelessWidget {
           children: [
             Text(
               "Hi I'm",
-              style: TextStyle(
-                fontSize: 16,
-                color: AppColors.textSecondary,
-              ),
+              style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
             ),
             Text(
               "Shahin Alam",
-              style: TextStyle(
-                fontSize: 24,
-                color: AppColors.textPrimary,
-              ),
+              style: TextStyle(fontSize: 24, color: AppColors.textPrimary),
             ),
           ],
         ),
@@ -52,22 +48,16 @@ class HomeView extends StatelessWidget {
               children: [
                 Text(
                   "Top holdings",
-                  style: TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 24,
-                  ),
+                  style: TextStyle(color: AppColors.textPrimary, fontSize: 24),
                 ),
-                
+
                 TextButton(
                   onPressed: () {
                     context.pushNamed('market');
                   },
                   child: Text(
                     "See all",
-                    style: TextStyle(
-                      color: AppColors.yollow,
-                      fontSize: 16,
-                    ),
+                    style: TextStyle(color: AppColors.yollow, fontSize: 16),
                   ),
                 ),
               ],
@@ -79,14 +69,11 @@ class HomeView extends StatelessWidget {
             ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: coinList.length,
+              itemCount: coins.length,
               itemBuilder: (context, index) {
+                final coin = coins.values.elementAt(index);
 
-                final CoinModel coinModel = coinList[index];
-
-                return CoinCard(
-                  coin: coinModel,
-                );
+                return CoinCard(coin: coin);
               },
             ),
           ],
