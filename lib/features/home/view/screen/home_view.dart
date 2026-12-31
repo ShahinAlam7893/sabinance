@@ -83,8 +83,10 @@ class HomeView extends ConsumerWidget {
               itemCount: coins.length,
               itemBuilder: (context, index) {
                 final coin = coins.values.elementAt(index);
+                
 
-                return CoinCard(coin: coin);
+                return InkWell(
+                  child: CoinCard(coin: coin, testModel: ,));
               },
             ),
           ],
