@@ -19,7 +19,7 @@ class KlineChart extends StatelessWidget {
       );
     }
 
-    final prices = candles.map((e) => e.closePrice).toList();
+    final prices = candles.map((data) => data.closePrice).toList();
 
     final minPrice = prices.reduce((a, b) => a < b ? a : b);
     final maxPrice = prices.reduce((a, b) => a > b ? a : b);

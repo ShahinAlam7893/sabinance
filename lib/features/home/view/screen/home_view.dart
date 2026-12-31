@@ -6,13 +6,40 @@ import 'package:sabinance/features/home/data/demo_coin_data.dart';
 import 'package:sabinance/features/home/view/providers/websocket_provider.dart';
 import 'package:sabinance/features/home/view/widgets/balance_card.dart';
 import 'package:sabinance/features/home/view/widgets/coin_card.dart';
+import 'package:sabinance/service/websocket_service.dart';
 import 'package:sabinance/utils/app_colors.dart';
 
-class HomeView extends ConsumerWidget {
+class HomeView extends ConsumerStatefulWidget {
   const HomeView({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends ConsumerState<HomeView> {
+
+  late final WebsocketService websocketService;
+
+@override
+void initState() {
+  super.initState();
+
+  Future.microtask(() {
+    ref.read(websocketServiceProvider).connect();
+  });
+}
+
+@override
+void dispose() {
+  ref.read(websocketServiceProvider).dispose();
+  print("websocket is disposed");
+
+  super.dispose();
+}
+
+
+  @override
+  Widget build(BuildContext context) {
     final coins = ref.watch(coinProvider);
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -86,7 +113,7 @@ class HomeView extends ConsumerWidget {
                 
 
                 return InkWell(
-                  child: CoinCard(coin: coin, testModel: ,));
+                  child: CoinCard(coin: coin,));
               },
             ),
           ],

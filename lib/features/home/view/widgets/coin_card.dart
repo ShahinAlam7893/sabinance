@@ -8,7 +8,7 @@ import 'package:sabinance/utils/app_colors.dart';
 
 class CoinCard extends ConsumerWidget {
   final StreamResponseModel coin;
-  const CoinCard({super.key, required this.coin,});
+  const CoinCard({super.key, required this.coin});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -20,24 +20,14 @@ class CoinCard extends ConsumerWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(12),
       onTap: () {
-        // Navigator.push(
-        //   context,
-        //   MaterialPageRoute(
-        //     builder: (context) => CoinDetailsScreen(
-        //       symbol: coin.symbol,
-        //       initialPrice: livePrice,
-        //       initialChange: liveChange,
-        //     ),
-        //   ),
-        // );
         context.pushNamed(
-    'coin-details',
-    extra: {
-      'symbol': coin.symbol,
-      'initialPrice': livePrice,
-      'initialChange': liveChange,
-    },
-  );
+          'coin-details',
+          extra: {
+            'symbol': coin.symbol,
+            'initialPrice': livePrice,
+            'initialChange': liveChange,
+          },
+        );
       },
       child: Card(
         color: AppColors.background,
@@ -74,7 +64,7 @@ class CoinCard extends ConsumerWidget {
               ),
               const SizedBox(width: 12),
 
-//kline small chart
+              //kline small chart
               // SizedBox(
               //   width: 70,
               //   height: 35,

@@ -3,25 +3,22 @@ import 'package:sabinance/core/network/api_client.dart';
 import 'package:sabinance/features/market/data/market_data_model.dart';
 import 'package:sabinance/features/market/repository/market_data_repository.dart';
 
-// ApiClient Provider
-final apiClientProvider = Provider<ApiClient>((ref) {
+final apiClientProvider = Provider<ApiClient>((ref){
   return ApiClient();
 });
-
-// Repository Provider
-final marketRepositoryProvider = Provider<MarketRepository>((ref) {
-
+final repositoryProvider = Provider<MarketRepository>((ref){
   final apiClient = ref.watch(apiClientProvider);
 
-  return MarketRepository(
-    apiClient: apiClient,
-  );
+  return MarketRepository(apiClient: apiClient);
+
+
 });
 
-// Market Data Provider
-final marketDataProvider = FutureProvider<MarketDataModel>((ref) async {
 
-  final repository = ref.watch(marketRepositoryProvider);
+final marketDataProvider = FutureProvider<MarketDataModel>((ref)async{
 
-  return repository.getMarketData();
+  final repository = ref.watch(repositoryProvider);
+
+  return await repository.getMarketData();
+
 });

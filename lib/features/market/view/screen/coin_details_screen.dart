@@ -19,7 +19,6 @@ class CoinDetailsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // final detailsAsync = ref.watch(coinDetailsProvider(symbol));
     final klineAsync = ref.watch(coinKlineProvider(symbol));
 
     // Listen to selected coin's live ticker

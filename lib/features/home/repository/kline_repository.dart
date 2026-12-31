@@ -12,7 +12,7 @@ class KlineRepository {
   Future<List<KlineModel>> getKlines({
     required String symbol,
     String interval = '1h',
-    int limit = 24,
+    int limit = 10,
   }) async {
     return apiClient.getKlines(
       symbol: symbol,

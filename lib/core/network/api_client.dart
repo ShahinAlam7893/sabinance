@@ -34,7 +34,7 @@ class ApiClient {
 Future<List<KlineModel>> getKlines({
   required String symbol,
   String interval = '1h',
-  int limit = 24,
+  int limit = 2,
 }) async {
   try {
     final response = await dio.get(

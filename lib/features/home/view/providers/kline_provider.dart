@@ -20,6 +20,6 @@ final coinKlineProvider =
   return repository.getKlines(
     symbol: symbol,
     interval: '1h',
-    limit: 24,
+    limit: 10,
   );
 });

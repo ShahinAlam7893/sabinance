@@ -7,7 +7,7 @@ import 'package:sabinance/features/home/repository/websocket_repository.dart';
 import 'package:sabinance/service/websocket_service.dart';
 
 //service provider for websocket
-final websocketServiceProvider = Provider<WebsocketService>((ref){
+final websocketServiceProvider = Provider.autoDispose<WebsocketService>((ref){
   final service = WebsocketService();
 
   ref.onDispose((){
@@ -18,13 +18,13 @@ final websocketServiceProvider = Provider<WebsocketService>((ref){
 });
 
 //repository provider for websockt
-final websocketRepositoryProvider = Provider<WebsocketRepository>((ref){
+final websocketRepositoryProvider = Provider.autoDispose<WebsocketRepository>((ref){
   final service = ref.watch(websocketServiceProvider);
   return WebsocketRepository(websocketService: service);
 
 });
 
-final tickerCacheProvider = Provider<TickerCacheService>((ref) {
+final tickerCacheProvider = Provider.autoDispose<TickerCacheService>((ref) {
   return TickerCacheService();
 });
 
@@ -99,10 +99,10 @@ class WebsocketNotifier extends Notifier<Map<String, StreamResponseModel>> {
 }
 
 //coin details get using notifierProvider from websocket
-final coinProvider = NotifierProvider<WebsocketNotifier, Map<String, StreamResponseModel>>(WebsocketNotifier.new);
+final coinProvider = NotifierProvider.autoDispose<WebsocketNotifier, Map<String, StreamResponseModel>>(WebsocketNotifier.new);
 //according to symbol(coin name) provider is created for full access of the item
 final tickerBySymbolProvider =
-    Provider.family<StreamResponseModel?, String>((ref, symbol) {
+    Provider.autoDispose.family<StreamResponseModel?, String>((ref, symbol) {
   return ref.watch(
     coinProvider.select((state) => state[symbol]),
   );
